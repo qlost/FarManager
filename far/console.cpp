@@ -477,7 +477,7 @@ protected:
 	public:
 		NONCOPYABLE(stream_buffer_overrider);
 
-		stream_buffer_overrider(std::wios& Stream, int const HandleType, std::optional<FarColor> const Color = {}):
+		stream_buffer_overrider(std::wios& Stream, int const HandleType, FarColor const* Color = {}):
 			m_Buf(GetStdHandle(HandleType)),
 			m_Override(Stream, m_Buf)
 		{
@@ -495,12 +495,11 @@ protected:
 	public:
 		NONCOPYABLE(stream_buffers_overrider);
 
-		stream_buffers_overrider():
-			m_ErrorColor(fg_color(F_LIGHTRED)),
+		explicit stream_buffers_overrider(FarColor const& ErrorColor = fg_color(F_LIGHTRED)):
 			m_In(std::wcin, STD_INPUT_HANDLE),
 			m_Out(std::wcout, STD_OUTPUT_HANDLE),
-			m_Err(std::wcerr, STD_ERROR_HANDLE, m_ErrorColor),
-			m_Log(std::wclog, STD_ERROR_HANDLE, m_ErrorColor)
+			m_Err(std::wcerr, STD_ERROR_HANDLE, &ErrorColor),
+			m_Log(std::wclog, STD_ERROR_HANDLE, &ErrorColor)
 		{
 		}
 
@@ -512,7 +511,6 @@ protected:
 			return Color;
 		}
 
-		FarColor m_ErrorColor;
 		stream_buffer_overrider m_In, m_Out, m_Err, m_Log;
 	};
 
@@ -1948,8 +1946,10 @@ protected:
 				// Saving, restoring and moving down seems to be more reliable.
 				// Words cannot describe how much I despise VT.
 
-				// Save cursor position
-				Str = CSI "m" ANSISYSSC L""sv;
+				Str =
+					CSI "m"         // Reset colors
+					ESC "#5"        // Anyone can screw up line dimensions at any time
+					ANSISYSSC ""sv; // Save cursor position
 
 				foreign_blocks_list ForeignBlocksList;
 
@@ -1961,6 +1961,8 @@ protected:
 							ANSISYSRC // Restore cursor position
 							CSI L"1B" // Move cursor down
 							ANSISYSSC // Save again
+
+							ESC "#5" // Anyone can screw up line dimensions at any time
 
 							// conhost used to preserve colors after ANSISYSRC, but it is not the case anymore (see terminal#14612)
 							// Explicitly reset them here for consistency across implementations.
