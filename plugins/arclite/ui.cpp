@@ -1042,7 +1042,7 @@ private:
     }
     set_list_pos(level_ctrl_id, level_sel);
 
-    std::wstring method = options.method.empty() && options.arc_type == c_7z ? c_methods[0].value : options.method;
+    std::wstring method = options.method.empty() && options.arc_type == c_7z ? c_methods[1].value : options.method;
     unsigned method_sel = 0;
     const auto& codecs = ArcAPI::codecs();
     for (unsigned i = 0; i < ARRAYSIZE(c_methods)+codecs.size(); ++i) {
@@ -1117,12 +1117,11 @@ private:
         arc_type = main_formats[param1 - main_formats_ctrl_id];
         arc_levels('g');
         if (arc_type != prev_arc_type) {
-          unsigned method_sel = get_list_pos(method_ctrl_id);
-          if (method_sel == 3 && arc_type == c_7z) {
-            set_list_pos(method_ctrl_id, 0); // Deflate -> LZMA
+          if (arc_type == c_7z) {
+            set_list_pos(method_ctrl_id, 1); // LZMA2
           }
-          else if (method_sel == 0 && arc_type == c_zip) {
-            set_list_pos(method_ctrl_id, 3); // LZMA -> Deflate
+          else if (arc_type == c_zip) {
+            set_list_pos(method_ctrl_id, 3); // Deflate
           }
         }
         set_control_state();
@@ -1390,7 +1389,7 @@ public:
     spacer(2);
 
     label(Far::get_msg(MSG_UPDATE_DLG_METHOD));
-    std::wstring method = m_options.method.empty() && m_options.arc_type == c_7z? c_methods[0].value : m_options.method;
+    std::wstring method = m_options.method.empty() && m_options.arc_type == c_7z? c_methods[1].value : m_options.method;
     std::vector<std::wstring> method_names;
     const auto sizeMethods = ARRAYSIZE(c_methods) + ArcAPI::Count7zCodecs();
     method_names.reserve(sizeMethods);

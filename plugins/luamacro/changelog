@@ -1,3 +1,19 @@
+shmuel 2026-12-17 17:47:33+02:00 - build 951
+
+1. LuaFAR: refactoring.
+
+shmuel 2026-12-17 13:53:54+02:00 - build 950
+
+1. LuaFAR: refactoring.
+
+shmuel 2026-12-13 00:03:57+02:00 - build 949
+
+1. LuaMacro: a few fixes in Macro API.
+
+shmuel 2026-12-12 23:20:41+02:00 - build 948
+
+1. LuaFAR: various fixes.
+
 shmuel 2026-11-30 21:27:03+02:00 - build 947
 
 1. LuaFAR: fix far.Timer crash and cleanup races.
